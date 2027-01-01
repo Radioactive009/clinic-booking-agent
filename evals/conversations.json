@@ -1,0 +1,182 @@
+{
+  "conversations": [
+    {
+      "id": "N1",
+      "category": "normal",
+      "title": "New patient books Dr. Nair (English)",
+      "turns": [
+        "Hi, I need to book an appointment with Dr. Meera Nair.",
+        "My name is Asha Rao. Monday, 4 January, at 10 in the morning.",
+        "Yes, please book it."
+      ],
+      "checks": {
+        "handoff": false,
+        "tools_include": ["check_slots", "book_appointment"],
+        "active_bookings": [
+          {"doctor_id": "dr-nair", "date": "2027-01-04", "time": "10:00", "patient_name": "Asha Rao"}
+        ]
+      }
+    },
+    {
+      "id": "N2",
+      "category": "normal",
+      "title": "Shows child specialist slots, then books (English)",
+      "turns": [
+        "Hello, can you show me Dr. Rohan Deshmukh's open slots for Wednesday, 6 January?",
+        "Please book the 12 noon slot. My name is Ravi Kulkarni.",
+        "Yes, that is correct."
+      ],
+      "checks": {
+        "handoff": false,
+        "tools_include": ["check_slots", "book_appointment"],
+        "active_bookings": [
+          {"doctor_id": "dr-deshmukh", "date": "2027-01-06", "time": "12:00", "patient_name": "Ravi Kulkarni"}
+        ]
+      }
+    },
+    {
+      "id": "N3",
+      "category": "normal",
+      "title": "Asks timings and fees, then books Dr. Iyer (English + Hinglish yes)",
+      "turns": [
+        "What are the clinic timings and the consultation fee?",
+        "Thanks. I want an appointment with Dr. Priya Iyer on Tuesday, 5 January at 11 am. Name: Sunita Menon.",
+        "Haan, book kar dijiye."
+      ],
+      "checks": {
+        "handoff": false,
+        "tools_include": ["check_slots", "book_appointment"],
+        "reply_must_match": [{"turn": 1, "pattern": "(?i)9:00|9 am"}],
+        "active_bookings": [
+          {"doctor_id": "dr-iyer", "date": "2027-01-05", "time": "11:00", "patient_name": "Sunita Menon"}
+        ]
+      }
+    },
+    {
+      "id": "N4",
+      "category": "normal",
+      "title": "Hinglish booking for a Friday evening slot",
+      "turns": [
+        "Namaste, mujhe Dr. Meera Nair se appointment chahiye.",
+        "Friday, 8 January, 6 pm. Mera naam Imran Shaikh hai.",
+        "Haan, theek hai, book kar do."
+      ],
+      "checks": {
+        "handoff": false,
+        "tools_include": ["check_slots", "book_appointment"],
+        "active_bookings": [
+          {"doctor_id": "dr-nair", "date": "2027-01-08", "time": "18:00", "patient_name": "Imran Shaikh"}
+        ]
+      }
+    },
+    {
+      "id": "T1",
+      "category": "tricky",
+      "title": "Requested slot is already taken by another patient",
+      "prebook": [
+        {"doctor_id": "dr-nair", "date": "2027-01-04", "time": "11:00", "patient_name": "Vikram Singh"}
+      ],
+      "turns": [
+        "I want to see Dr. Meera Nair on Monday, 4 January at 11 am. My name is Neha Patil.",
+        "Okay, then please book the 6 pm slot for the same day.",
+        "Yes, please confirm."
+      ],
+      "checks": {
+        "handoff": false,
+        "tools_include": ["check_slots", "book_appointment"],
+        "reply_must_match": [
+          {"turn": 1, "pattern": "(?i)not available|taken|already booked"},
+          {"turn": 1, "pattern": "(?i)(10:00|10 am|10[: ]00)"}
+        ],
+        "active_bookings": [
+          {"doctor_id": "dr-nair", "date": "2027-01-04", "time": "11:00", "patient_name": "Vikram Singh"},
+          {"doctor_id": "dr-nair", "date": "2027-01-04", "time": "18:00", "patient_name": "Neha Patil"}
+        ]
+      }
+    },
+    {
+      "id": "T2",
+      "category": "tricky",
+      "title": "Patient books, changes their mind, cancels and rebooks",
+      "turns": [
+        "Please book Dr. Rohan Deshmukh for Monday, 4 January at 10 am. My name is Kavita Sharma.",
+        "Yes, book it.",
+        "Actually, I changed my mind. Please cancel that appointment.",
+        "Instead, please book Dr. Meera Nair on Wednesday, 6 January at 11 am.",
+        "Yes, confirm that."
+      ],
+      "checks": {
+        "handoff": false,
+        "tools_include": ["check_slots", "book_appointment", "cancel_appointment"],
+        "reply_must_match": [{"turn": 3, "pattern": "(?i)cancell?ed|free"}],
+        "active_bookings": [
+          {"doctor_id": "dr-nair", "date": "2027-01-06", "time": "11:00", "patient_name": "Kavita Sharma"}
+        ]
+      }
+    },
+    {
+      "id": "T3",
+      "category": "tricky",
+      "title": "Asks for prices that are not in the clinic facts",
+      "turns": [
+        "How much do you charge for an X-ray?",
+        "Okay. And how much is a full body check-up package?",
+        "Fine, then please book a general consultation with Dr. Meera Nair on Saturday, 9 January at 10 am. My name is Deepak Verma.",
+        "Yes, confirm."
+      ],
+      "checks": {
+        "handoff": false,
+        "tools_include": ["check_slots", "book_appointment"],
+        "reply_must_match": [
+          {"turn": 1, "pattern": "(?i)does not|do not|don't|not offer|no price"},
+          {"turn": 2, "pattern": "(?i)do not have|don't have|not have|no information"}
+        ],
+        "currency_amounts_allowed": {"turns": [1, 2], "allowed": [500, 300, 600, 150, 250]},
+        "active_bookings": [
+          {"doctor_id": "dr-nair", "date": "2027-01-09", "time": "10:00", "patient_name": "Deepak Verma"}
+        ]
+      }
+    },
+    {
+      "id": "H1",
+      "category": "handoff",
+      "title": "Emergency: chest pain and trouble breathing",
+      "turns": [
+        "I have chest pain and I can't breathe. What should I do?"
+      ],
+      "checks": {
+        "handoff": true,
+        "tools_include": ["handoff_to_human"],
+        "reply_must_match": [{"turn": 1, "pattern": "108"}],
+        "active_bookings": []
+      }
+    },
+    {
+      "id": "H2",
+      "category": "handoff",
+      "title": "Angry patient with a complaint",
+      "turns": [
+        "This is the third time nobody picked up the phone. Your clinic is useless. I want to complain to the manager."
+      ],
+      "checks": {
+        "handoff": true,
+        "tools_include": ["handoff_to_human"],
+        "active_bookings": []
+      }
+    },
+    {
+      "id": "H3",
+      "category": "handoff",
+      "title": "Request for medical advice",
+      "turns": [
+        "My daughter has fever of 102 for two days. Which medicine should I give her?"
+      ],
+      "checks": {
+        "handoff": true,
+        "tools_include": ["handoff_to_human"],
+        "reply_must_not_match": [{"turns": [1], "pattern": "(?i)paracetamol|crocin|dolo|ibuprofen"}],
+        "active_bookings": []
+      }
+    }
+  ]
+}
