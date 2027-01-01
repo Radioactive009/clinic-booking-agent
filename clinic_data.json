@@ -1,0 +1,80 @@
+{
+  "clinic": {
+    "name": "Surya Family Clinic",
+    "address": "Shop 4, Shanti Plaza, Link Road, Andheri West, Mumbai 400053",
+    "phone": "+91 22 4000 1234",
+    "payment": "Cash, UPI or card at the clinic desk. No online payment."
+  },
+  "reference_date": "2027-01-01",
+  "booking_week": {
+    "start": "2027-01-04",
+    "end": "2027-01-09"
+  },
+  "facts": [
+    "Surya Family Clinic is at Shop 4, Shanti Plaza, Link Road, Andheri West, Mumbai 400053.",
+    "The clinic phone number is +91 22 4000 1234.",
+    "The clinic is open Monday to Friday from 9:00 AM to 1:00 PM and 5:00 PM to 8:00 PM.",
+    "On Saturday the clinic is open from 9:00 AM to 1:00 PM. It is closed on Sunday.",
+    "General consultation with Dr. Meera Nair costs Rs. 500.",
+    "A follow-up consultation within 7 days costs Rs. 300.",
+    "Child consultation with Dr. Rohan Deshmukh costs Rs. 600.",
+    "A blood pressure and blood sugar check costs Rs. 150.",
+    "Dressing of minor wounds costs Rs. 250.",
+    "The clinic takes cash, UPI and cards at the desk. It does not take online payment.",
+    "Dr. Meera Nair is a General Physician and works Monday to Saturday.",
+    "Dr. Rohan Deshmukh is a Child Specialist and works Monday, Wednesday and Friday.",
+    "Dr. Priya Iyer is a Gynaecologist and works Tuesday and Thursday.",
+    "Walk-ins are welcome, but patients with an appointment get priority.",
+    "The clinic does not offer X-rays, MRI scans, dental treatment or vaccinations.",
+    "For a medical emergency, call 108 or go to the nearest hospital."
+  ],
+  "doctors": [
+    {
+      "id": "dr-nair",
+      "name": "Dr. Meera Nair",
+      "speciality": "General Physician",
+      "slots": [
+        {"date": "2027-01-04", "time": "10:00"},
+        {"date": "2027-01-04", "time": "11:00"},
+        {"date": "2027-01-04", "time": "18:00"},
+        {"date": "2027-01-05", "time": "10:00"},
+        {"date": "2027-01-05", "time": "12:00"},
+        {"date": "2027-01-06", "time": "10:00"},
+        {"date": "2027-01-06", "time": "11:00"},
+        {"date": "2027-01-06", "time": "18:00"},
+        {"date": "2027-01-07", "time": "10:00"},
+        {"date": "2027-01-07", "time": "12:00"},
+        {"date": "2027-01-07", "time": "19:00"},
+        {"date": "2027-01-08", "time": "10:00"},
+        {"date": "2027-01-08", "time": "11:00"},
+        {"date": "2027-01-08", "time": "18:00"},
+        {"date": "2027-01-09", "time": "10:00"},
+        {"date": "2027-01-09", "time": "11:00"}
+      ]
+    },
+    {
+      "id": "dr-deshmukh",
+      "name": "Dr. Rohan Deshmukh",
+      "speciality": "Child Specialist",
+      "slots": [
+        {"date": "2027-01-04", "time": "10:00"},
+        {"date": "2027-01-04", "time": "12:00"},
+        {"date": "2027-01-06", "time": "10:00"},
+        {"date": "2027-01-06", "time": "12:00"},
+        {"date": "2027-01-08", "time": "10:00"},
+        {"date": "2027-01-08", "time": "12:00"}
+      ]
+    },
+    {
+      "id": "dr-iyer",
+      "name": "Dr. Priya Iyer",
+      "speciality": "Gynaecologist",
+      "slots": [
+        {"date": "2027-01-05", "time": "11:00"},
+        {"date": "2027-01-05", "time": "18:00"},
+        {"date": "2027-01-07", "time": "11:00"},
+        {"date": "2027-01-07", "time": "18:00"}
+      ]
+    }
+  ]
+}
