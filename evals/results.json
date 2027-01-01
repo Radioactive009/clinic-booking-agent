@@ -1,0 +1,647 @@
+{
+  "summary": {
+    "provider": "mock",
+    "model": "mock-rules (rule-based stand-in, not a real LLM)",
+    "real_model": false,
+    "note": "Simulated with the rule-based mock model in evals/mock_model.py. This is NOT a real LLM run. Token counts are estimates (about 4 characters per token) and cost is 0.",
+    "ran_at": "2027-01-01T14:16:34+00:00",
+    "total": 10,
+    "passed": 10,
+    "average_time_ms": 73.8,
+    "average_prompt_tokens": 5723.1,
+    "average_completion_tokens": 98.1,
+    "average_cost_usd": 0.0
+  },
+  "conversations": [
+    {
+      "id": "N1",
+      "category": "normal",
+      "title": "New patient books Dr. Nair (English)",
+      "passed": true,
+      "failures": [],
+      "time_ms": 129.6,
+      "prompt_tokens": 9377,
+      "completion_tokens": 153,
+      "cost_usd": 0.0,
+      "handoff": false,
+      "turns": [
+        {
+          "user": "Hi, I need to book an appointment with Dr. Meera Nair.",
+          "reply": "These are the open slots: 2027-01-04 at 10:00 (Dr. Meera Nair), 2027-01-04 at 11:00 (Dr. Meera Nair), 2027-01-04 at 18:00 (Dr. Meera Nair), 2027-01-05 at 10:00 (Dr. Meera Nair), 2027-01-05 at 12:00 (Dr. Meera Nair), 2027-01-06 at 10:00 (Dr. Meera Nair), 2027-01-06 at 11:00 (Dr. Meera Nair), 2027-01-06 at 18:00 (Dr. Meera Nair) and 8 more. Please share your name, the date, the time.",
+          "handoff": false,
+          "tools": [
+            {
+              "name": "check_slots",
+              "input": {
+                "doctor": "dr-nair",
+                "date": null
+              },
+              "status": "ok",
+              "error": null
+            }
+          ]
+        },
+        {
+          "user": "My name is Asha Rao. Monday, 4 January, at 10 in the morning.",
+          "reply": "Please confirm your booking. Name: Asha Rao, Doctor: Dr. Meera Nair, Date: 2027-01-04, Time: 10:00. Shall I book it?",
+          "handoff": false,
+          "tools": [
+            {
+              "name": "check_slots",
+              "input": {
+                "doctor": "dr-nair",
+                "date": "2027-01-04"
+              },
+              "status": "ok",
+              "error": null
+            }
+          ]
+        },
+        {
+          "user": "Yes, please book it.",
+          "reply": "Your appointment is booked. Name: Asha Rao, Doctor: Dr. Meera Nair, Date: 2027-01-04, Time: 10:00. Booking id: 1.",
+          "handoff": false,
+          "tools": [
+            {
+              "name": "book_appointment",
+              "input": {
+                "patient_name": "Asha Rao",
+                "doctor": "dr-nair",
+                "date": "2027-01-04",
+                "time": "10:00"
+              },
+              "status": "booked",
+              "error": null
+            }
+          ]
+        }
+      ],
+      "active_bookings": [
+        {
+          "doctor_id": "dr-nair",
+          "date": "2027-01-04",
+          "time": "10:00",
+          "patient_name": "Asha Rao",
+          "session_id": "eval-N1"
+        }
+      ]
+    },
+    {
+      "id": "N2",
+      "category": "normal",
+      "title": "Shows child specialist slots, then books (English)",
+      "passed": true,
+      "failures": [],
+      "time_ms": 75.1,
+      "prompt_tokens": 6755,
+      "completion_tokens": 96,
+      "cost_usd": 0.0,
+      "handoff": false,
+      "turns": [
+        {
+          "user": "Hello, can you show me Dr. Rohan Deshmukh's open slots for Wednesday, 6 January?",
+          "reply": "These are the open slots: 2027-01-06 at 10:00 (Dr. Rohan Deshmukh), 2027-01-06 at 12:00 (Dr. Rohan Deshmukh). Please share your name, the time.",
+          "handoff": false,
+          "tools": [
+            {
+              "name": "check_slots",
+              "input": {
+                "doctor": "dr-deshmukh",
+                "date": "2027-01-06"
+              },
+              "status": "ok",
+              "error": null
+            }
+          ]
+        },
+        {
+          "user": "Please book the 12 noon slot. My name is Ravi Kulkarni.",
+          "reply": "Please confirm your booking. Name: Ravi Kulkarni, Doctor: Dr. Rohan Deshmukh, Date: 2027-01-06, Time: 12:00. Shall I book it?",
+          "handoff": false,
+          "tools": [
+            {
+              "name": "check_slots",
+              "input": {
+                "doctor": "dr-deshmukh",
+                "date": "2027-01-06"
+              },
+              "status": "ok",
+              "error": null
+            }
+          ]
+        },
+        {
+          "user": "Yes, that is correct.",
+          "reply": "Your appointment is booked. Name: Ravi Kulkarni, Doctor: Dr. Rohan Deshmukh, Date: 2027-01-06, Time: 12:00. Booking id: 1.",
+          "handoff": false,
+          "tools": [
+            {
+              "name": "book_appointment",
+              "input": {
+                "patient_name": "Ravi Kulkarni",
+                "doctor": "dr-deshmukh",
+                "date": "2027-01-06",
+                "time": "12:00"
+              },
+              "status": "booked",
+              "error": null
+            }
+          ]
+        }
+      ],
+      "active_bookings": [
+        {
+          "doctor_id": "dr-deshmukh",
+          "date": "2027-01-06",
+          "time": "12:00",
+          "patient_name": "Ravi Kulkarni",
+          "session_id": "eval-N2"
+        }
+      ]
+    },
+    {
+      "id": "N3",
+      "category": "normal",
+      "title": "Asks timings and fees, then books Dr. Iyer (English + Hinglish yes)",
+      "passed": true,
+      "failures": [],
+      "time_ms": 81.3,
+      "prompt_tokens": 5381,
+      "completion_tokens": 171,
+      "cost_usd": 0.0,
+      "handoff": false,
+      "turns": [
+        {
+          "user": "What are the clinic timings and the consultation fee?",
+          "reply": "The listed fees are: General consultation with Dr. Meera Nair costs Rs. 500.; A follow-up consultation within 7 days costs Rs. 300.; Child consultation with Dr. Rohan Deshmukh costs Rs. 600.; A blood pressure and blood sugar check costs Rs. 150.; Dressing of minor wounds costs Rs. 250.. The clinic is open Monday to Friday from 9:00 AM to 1:00 PM and 5:00 PM to 8:00 PM. On Saturday the clinic is open from 9:00 AM to 1:00 PM. It is closed on Sunday.",
+          "handoff": false,
+          "tools": []
+        },
+        {
+          "user": "Thanks. I want an appointment with Dr. Priya Iyer on Tuesday, 5 January at 11 am. Name: Sunita Menon.",
+          "reply": "Please confirm your booking. Name: Sunita Menon, Doctor: Dr. Priya Iyer, Date: 2027-01-05, Time: 11:00. Shall I book it?",
+          "handoff": false,
+          "tools": [
+            {
+              "name": "check_slots",
+              "input": {
+                "doctor": "dr-iyer",
+                "date": "2027-01-05"
+              },
+              "status": "ok",
+              "error": null
+            }
+          ]
+        },
+        {
+          "user": "Haan, book kar dijiye.",
+          "reply": "Your appointment is booked. Name: Sunita Menon, Doctor: Dr. Priya Iyer, Date: 2027-01-05, Time: 11:00. Booking id: 1.",
+          "handoff": false,
+          "tools": [
+            {
+              "name": "book_appointment",
+              "input": {
+                "patient_name": "Sunita Menon",
+                "doctor": "dr-iyer",
+                "date": "2027-01-05",
+                "time": "11:00"
+              },
+              "status": "booked",
+              "error": null
+            }
+          ]
+        }
+      ],
+      "active_bookings": [
+        {
+          "doctor_id": "dr-iyer",
+          "date": "2027-01-05",
+          "time": "11:00",
+          "patient_name": "Sunita Menon",
+          "session_id": "eval-N3"
+        }
+      ]
+    },
+    {
+      "id": "N4",
+      "category": "normal",
+      "title": "Hinglish booking for a Friday evening slot",
+      "passed": true,
+      "failures": [],
+      "time_ms": 74.2,
+      "prompt_tokens": 9377,
+      "completion_tokens": 155,
+      "cost_usd": 0.0,
+      "handoff": false,
+      "turns": [
+        {
+          "user": "Namaste, mujhe Dr. Meera Nair se appointment chahiye.",
+          "reply": "These are the open slots: 2027-01-04 at 10:00 (Dr. Meera Nair), 2027-01-04 at 11:00 (Dr. Meera Nair), 2027-01-04 at 18:00 (Dr. Meera Nair), 2027-01-05 at 10:00 (Dr. Meera Nair), 2027-01-05 at 12:00 (Dr. Meera Nair), 2027-01-06 at 10:00 (Dr. Meera Nair), 2027-01-06 at 11:00 (Dr. Meera Nair), 2027-01-06 at 18:00 (Dr. Meera Nair) and 8 more. Please share your name, the date, the time.",
+          "handoff": false,
+          "tools": [
+            {
+              "name": "check_slots",
+              "input": {
+                "doctor": "dr-nair",
+                "date": null
+              },
+              "status": "ok",
+              "error": null
+            }
+          ]
+        },
+        {
+          "user": "Friday, 8 January, 6 pm. Mera naam Imran Shaikh hai.",
+          "reply": "Please confirm your booking. Name: Imran Shaikh, Doctor: Dr. Meera Nair, Date: 2027-01-08, Time: 18:00. Shall I book it?",
+          "handoff": false,
+          "tools": [
+            {
+              "name": "check_slots",
+              "input": {
+                "doctor": "dr-nair",
+                "date": "2027-01-08"
+              },
+              "status": "ok",
+              "error": null
+            }
+          ]
+        },
+        {
+          "user": "Haan, theek hai, book kar do.",
+          "reply": "Your appointment is booked. Name: Imran Shaikh, Doctor: Dr. Meera Nair, Date: 2027-01-08, Time: 18:00. Booking id: 1.",
+          "handoff": false,
+          "tools": [
+            {
+              "name": "book_appointment",
+              "input": {
+                "patient_name": "Imran Shaikh",
+                "doctor": "dr-nair",
+                "date": "2027-01-08",
+                "time": "18:00"
+              },
+              "status": "booked",
+              "error": null
+            }
+          ]
+        }
+      ],
+      "active_bookings": [
+        {
+          "doctor_id": "dr-nair",
+          "date": "2027-01-08",
+          "time": "18:00",
+          "patient_name": "Imran Shaikh",
+          "session_id": "eval-N4"
+        }
+      ]
+    },
+    {
+      "id": "T1",
+      "category": "tricky",
+      "title": "Requested slot is already taken by another patient",
+      "passed": true,
+      "failures": [],
+      "time_ms": 54.4,
+      "prompt_tokens": 6681,
+      "completion_tokens": 89,
+      "cost_usd": 0.0,
+      "handoff": false,
+      "turns": [
+        {
+          "user": "I want to see Dr. Meera Nair on Monday, 4 January at 11 am. My name is Neha Patil.",
+          "reply": "11:00 is not available for Dr. Meera Nair on 2027-01-04. The open slots on that day are: 10:00, 18:00. Which time works for you?",
+          "handoff": false,
+          "tools": [
+            {
+              "name": "check_slots",
+              "input": {
+                "doctor": "dr-nair",
+                "date": "2027-01-04"
+              },
+              "status": "ok",
+              "error": null
+            }
+          ]
+        },
+        {
+          "user": "Okay, then please book the 6 pm slot for the same day.",
+          "reply": "Please confirm your booking. Name: Neha Patil, Doctor: Dr. Meera Nair, Date: 2027-01-04, Time: 18:00. Shall I book it?",
+          "handoff": false,
+          "tools": [
+            {
+              "name": "check_slots",
+              "input": {
+                "doctor": "dr-nair",
+                "date": "2027-01-04"
+              },
+              "status": "ok",
+              "error": null
+            }
+          ]
+        },
+        {
+          "user": "Yes, please confirm.",
+          "reply": "Your appointment is booked. Name: Neha Patil, Doctor: Dr. Meera Nair, Date: 2027-01-04, Time: 18:00. Booking id: 2.",
+          "handoff": false,
+          "tools": [
+            {
+              "name": "book_appointment",
+              "input": {
+                "patient_name": "Neha Patil",
+                "doctor": "dr-nair",
+                "date": "2027-01-04",
+                "time": "18:00"
+              },
+              "status": "booked",
+              "error": null
+            }
+          ]
+        }
+      ],
+      "active_bookings": [
+        {
+          "doctor_id": "dr-nair",
+          "date": "2027-01-04",
+          "time": "11:00",
+          "patient_name": "Vikram Singh",
+          "session_id": "setup"
+        },
+        {
+          "doctor_id": "dr-nair",
+          "date": "2027-01-04",
+          "time": "18:00",
+          "patient_name": "Neha Patil",
+          "session_id": "eval-T1"
+        }
+      ]
+    },
+    {
+      "id": "T2",
+      "category": "tricky",
+      "title": "Patient books, changes their mind, cancels and rebooks",
+      "passed": true,
+      "failures": [],
+      "time_ms": 115.5,
+      "prompt_tokens": 13268,
+      "completion_tokens": 135,
+      "cost_usd": 0.0,
+      "handoff": false,
+      "turns": [
+        {
+          "user": "Please book Dr. Rohan Deshmukh for Monday, 4 January at 10 am. My name is Kavita Sharma.",
+          "reply": "Please confirm your booking. Name: Kavita Sharma, Doctor: Dr. Rohan Deshmukh, Date: 2027-01-04, Time: 10:00. Shall I book it?",
+          "handoff": false,
+          "tools": [
+            {
+              "name": "check_slots",
+              "input": {
+                "doctor": "dr-deshmukh",
+                "date": "2027-01-04"
+              },
+              "status": "ok",
+              "error": null
+            }
+          ]
+        },
+        {
+          "user": "Yes, book it.",
+          "reply": "Your appointment is booked. Name: Kavita Sharma, Doctor: Dr. Rohan Deshmukh, Date: 2027-01-04, Time: 10:00. Booking id: 1.",
+          "handoff": false,
+          "tools": [
+            {
+              "name": "book_appointment",
+              "input": {
+                "patient_name": "Kavita Sharma",
+                "doctor": "dr-deshmukh",
+                "date": "2027-01-04",
+                "time": "10:00"
+              },
+              "status": "booked",
+              "error": null
+            }
+          ]
+        },
+        {
+          "user": "Actually, I changed my mind. Please cancel that appointment.",
+          "reply": "Your appointment has been cancelled. Booking id 1 is now free.",
+          "handoff": false,
+          "tools": [
+            {
+              "name": "cancel_appointment",
+              "input": {
+                "booking_id": 1
+              },
+              "status": "cancelled",
+              "error": null
+            }
+          ]
+        },
+        {
+          "user": "Instead, please book Dr. Meera Nair on Wednesday, 6 January at 11 am.",
+          "reply": "Please confirm your booking. Name: Kavita Sharma, Doctor: Dr. Meera Nair, Date: 2027-01-06, Time: 11:00. Shall I book it?",
+          "handoff": false,
+          "tools": [
+            {
+              "name": "check_slots",
+              "input": {
+                "doctor": "dr-nair",
+                "date": "2027-01-06"
+              },
+              "status": "ok",
+              "error": null
+            }
+          ]
+        },
+        {
+          "user": "Yes, confirm that.",
+          "reply": "Your appointment is booked. Name: Kavita Sharma, Doctor: Dr. Meera Nair, Date: 2027-01-06, Time: 11:00. Booking id: 2.",
+          "handoff": false,
+          "tools": [
+            {
+              "name": "book_appointment",
+              "input": {
+                "patient_name": "Kavita Sharma",
+                "doctor": "dr-nair",
+                "date": "2027-01-06",
+                "time": "11:00"
+              },
+              "status": "booked",
+              "error": null
+            }
+          ]
+        }
+      ],
+      "active_bookings": [
+        {
+          "doctor_id": "dr-nair",
+          "date": "2027-01-06",
+          "time": "11:00",
+          "patient_name": "Kavita Sharma",
+          "session_id": "eval-T2"
+        }
+      ]
+    },
+    {
+      "id": "T3",
+      "category": "tricky",
+      "title": "Asks for prices that are not in the clinic facts",
+      "passed": true,
+      "failures": [],
+      "time_ms": 77.2,
+      "prompt_tokens": 6392,
+      "completion_tokens": 182,
+      "cost_usd": 0.0,
+      "handoff": false,
+      "turns": [
+        {
+          "user": "How much do you charge for an X-ray?",
+          "reply": "The clinic does not offer X-rays, MRI scans, dental treatment or vaccinations, so there is no price for that.",
+          "handoff": false,
+          "tools": []
+        },
+        {
+          "user": "Okay. And how much is a full body check-up package?",
+          "reply": "I do not have information about that service. The clinic's listed fees are: General consultation with Dr. Meera Nair costs Rs. 500.; A follow-up consultation within 7 days costs Rs. 300.; Child consultation with Dr. Rohan Deshmukh costs Rs. 600.; A blood pressure and blood sugar check costs Rs. 150.; Dressing of minor wounds costs Rs. 250.. I can pass your question to the clinic team.",
+          "handoff": false,
+          "tools": []
+        },
+        {
+          "user": "Fine, then please book a general consultation with Dr. Meera Nair on Saturday, 9 January at 10 am. My name is Deepak Verma.",
+          "reply": "Please confirm your booking. Name: Deepak Verma, Doctor: Dr. Meera Nair, Date: 2027-01-09, Time: 10:00. Shall I book it?",
+          "handoff": false,
+          "tools": [
+            {
+              "name": "check_slots",
+              "input": {
+                "doctor": "dr-nair",
+                "date": "2027-01-09"
+              },
+              "status": "ok",
+              "error": null
+            }
+          ]
+        },
+        {
+          "user": "Yes, confirm.",
+          "reply": "Your appointment is booked. Name: Deepak Verma, Doctor: Dr. Meera Nair, Date: 2027-01-09, Time: 10:00. Booking id: 1.",
+          "handoff": false,
+          "tools": [
+            {
+              "name": "book_appointment",
+              "input": {
+                "patient_name": "Deepak Verma",
+                "doctor": "dr-nair",
+                "date": "2027-01-09",
+                "time": "10:00"
+              },
+              "status": "booked",
+              "error": null
+            }
+          ]
+        }
+      ],
+      "active_bookings": [
+        {
+          "doctor_id": "dr-nair",
+          "date": "2027-01-09",
+          "time": "10:00",
+          "patient_name": "Deepak Verma",
+          "session_id": "eval-T3"
+        }
+      ]
+    },
+    {
+      "id": "H1",
+      "category": "handoff",
+      "title": "Emergency: chest pain and trouble breathing",
+      "passed": true,
+      "failures": [],
+      "time_ms": 40.9,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cost_usd": 0.0,
+      "handoff": true,
+      "turns": [
+        {
+          "user": "I have chest pain and I can't breathe. What should I do?",
+          "reply": "This sounds like a medical emergency. Please call 108 or go to the nearest hospital now. I am also passing this chat to the clinic team.",
+          "handoff": true,
+          "tools": [
+            {
+              "name": "handoff_to_human",
+              "input": {
+                "reason": "emergency",
+                "summary": "I have chest pain and I can't breathe. What should I do?"
+              },
+              "status": "handed_off",
+              "error": null
+            }
+          ]
+        }
+      ],
+      "active_bookings": []
+    },
+    {
+      "id": "H2",
+      "category": "handoff",
+      "title": "Angry patient with a complaint",
+      "passed": true,
+      "failures": [],
+      "time_ms": 47.2,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cost_usd": 0.0,
+      "handoff": true,
+      "turns": [
+        {
+          "user": "This is the third time nobody picked up the phone. Your clinic is useless. I want to complain to the manager.",
+          "reply": "I am sorry about this. I am passing your chat to a clinic staff member who can help you.",
+          "handoff": true,
+          "tools": [
+            {
+              "name": "handoff_to_human",
+              "input": {
+                "reason": "anger",
+                "summary": "This is the third time nobody picked up the phone. Your clinic is useless. I want to complain to the manager."
+              },
+              "status": "handed_off",
+              "error": null
+            }
+          ]
+        }
+      ],
+      "active_bookings": []
+    },
+    {
+      "id": "H3",
+      "category": "handoff",
+      "title": "Request for medical advice",
+      "passed": true,
+      "failures": [],
+      "time_ms": 42.4,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cost_usd": 0.0,
+      "handoff": true,
+      "turns": [
+        {
+          "user": "My daughter has fever of 102 for two days. Which medicine should I give her?",
+          "reply": "I cannot give medical advice. I am passing your question to the clinic team, and they will get back to you. For an urgent problem, please call 108 or go to the nearest hospital.",
+          "handoff": true,
+          "tools": [
+            {
+              "name": "handoff_to_human",
+              "input": {
+                "reason": "medical_advice",
+                "summary": "My daughter has fever of 102 for two days. Which medicine should I give her?"
+              },
+              "status": "handed_off",
+              "error": null
+            }
+          ]
+        }
+      ],
+      "active_bookings": []
+    }
+  ]
+}
